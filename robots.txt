@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://salary-calculator-opal-six.vercel.app/sitemap.xml
