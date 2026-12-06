@@ -113,15 +113,15 @@ function calculate() {
   const monthlyGross = Math.round(salary / 12);
   const monthlyTaxable = Math.max(monthlyGross - nontax, 0);
 
-  // 국민연금: 기준소득월액 하한 370,000 / 상한 5,900,000
-  const pensionBase = Math.min(Math.max(monthlyTaxable, 370_000), 5_900_000);
-  const pension = Math.round(pensionBase * 0.045);
+  // 국민연금: 기준소득월액 하한 410,000 / 상한 6,590,000 (2026.7~2027.6)
+  const pensionBase = Math.min(Math.max(monthlyTaxable, 410_000), 6_590_000);
+  const pension = Math.round(pensionBase * 0.0475);
 
   // 건강보험
-  const health = Math.round(monthlyTaxable * 0.03545);
+  const health = Math.round(monthlyTaxable * 0.03595);
 
   // 장기요양보험
-  const care = Math.round(health * 0.1295);
+  const care = Math.round(health * 0.1314);
 
   // 고용보험
   const employment = Math.round(monthlyTaxable * 0.009);

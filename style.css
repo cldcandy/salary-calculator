@@ -443,3 +443,9 @@ footer {
 }
 
 .result-card { animation: fadeIn 0.3s ease; }
+
+/* ads-hidden */
+/* 애드센스 승인 전까지 빈 광고 박스 숨김. 광고 코드를 넣을 때 이 규칙을 지우세요. */
+.ad-wrap { display: none; }
+.footer-links { margin-top: 8px; }
+.footer-links a { color: inherit; text-decoration: underline; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="2026년 연봉 실수령액 계산기. 국민연금 4.5%, 건강보험 3.545%, 고용보험 0.9%, 소득세를 반영한 월 실수령액을 즉시 계산합니다. 부양가족·비과세액 반영 가능." />
+  <meta name="description" content="2026년 연봉 실수령액 계산기. 국민연금 4.75%, 건강보험 3.595%, 고용보험 0.9%, 소득세를 반영한 월 실수령액을 즉시 계산합니다. 부양가족·비과세액 반영 가능." />
   <meta name="keywords" content="연봉 실수령액 계산기, 2026 연봉 계산기, 4대보험 계산기, 월급 실수령액, 세후 연봉 계산, 국민연금 계산, 소득세 계산, 연봉 세금 계산기" />
   <meta property="og:title" content="연봉 실수령액 계산기 2026 — 4대보험·소득세 자동 계산" />
   <meta property="og:description" content="세전 연봉 입력 시 국민연금, 건강보험, 고용보험, 소득세를 반영한 월 실수령액을 즉시 계산합니다." />
@@ -19,7 +19,7 @@
       {
         "@type": "Question",
         "name": "2026년 국민연금 요율은 얼마인가요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "2026년 국민연금 근로자 부담률은 4.5%입니다. 기준소득월액 상한은 590만원입니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 국민연금 근로자 부담률은 4.75%(전체 9.5%)입니다. 기준소득월액 상한은 659만원, 하한은 41만원입니다(2026년 7월~2027년 6월)." }
       },
       {
         "@type": "Question",
@@ -38,6 +38,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -145,9 +147,9 @@
             <tr><th>항목</th><th>요율</th><th>비고</th></tr>
           </thead>
           <tbody>
-            <tr><td>국민연금</td><td>4.5%</td><td>기준소득월액 상한 590만원</td></tr>
-            <tr><td>건강보험</td><td>3.545%</td><td>—</td></tr>
-            <tr><td>장기요양보험</td><td>건강보험료 × 12.95%</td><td>—</td></tr>
+            <tr><td>국민연금</td><td>4.75%</td><td>기준소득월액 41만~659만원</td></tr>
+            <tr><td>건강보험</td><td>3.595%</td><td>—</td></tr>
+            <tr><td>장기요양보험</td><td>건강보험료 × 13.14%</td><td>—</td></tr>
             <tr><td>고용보험</td><td>0.9%</td><td>—</td></tr>
           </tbody>
         </table>
@@ -175,6 +177,7 @@
   <footer>
     <div class="container">
       <p>본 계산기는 2026년 기준으로 제작된 참고용 도구입니다. 실제 공제액은 개인 상황에 따라 다를 수 있습니다.</p>
+      <p class="footer-links"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의하기</a></p>
     </div>
   </footer>
 
