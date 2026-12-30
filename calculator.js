@@ -12,6 +12,15 @@ function fmt(n) {
   });
 });
 
+// 연봉별 페이지에서 ?salary=35000000 으로 들어오면 값을 채우고 바로 계산
+window.addEventListener('DOMContentLoaded', function () {
+  const s = parseInt(new URLSearchParams(location.search).get('salary'), 10);
+  if (s >= 1_000_000 && s <= 1_000_000_000) {
+    document.getElementById('salary').value = s.toLocaleString('ko-KR');
+    calculate();
+  }
+});
+
 // Enter 키로 계산
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter') calculate();

@@ -1,0 +1,23 @@
+/* 연봉별 페이지·실수령액표 전용 스타일 (style.css 위에 덧씌움) */
+a.logo { color: inherit; text-decoration: none; display: inline-block; }
+.card-sub { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+.result-card .breakdown { margin-top: 24px; }
+.cta-btn {
+  display: block; text-align: center; margin-top: 24px; padding: 14px;
+  background: var(--primary); color: #fff; border-radius: 12px;
+  font-weight: 700; text-decoration: none;
+}
+.cta-btn:hover { background: var(--primary-dark); }
+.info-table a { color: var(--primary); text-decoration: none; font-weight: 500; }
+.info-table tr.current td { background: #EFF6FF; font-weight: 700; }
+.salary-table td:last-child { color: var(--primary); }
+.note { font-size: 13px; color: var(--text-muted); margin-top: 12px; }
+.more-link { margin-top: 12px; }
+.more-link a, .pager a { color: var(--primary); text-decoration: none; font-weight: 500; }
+.pager { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+.quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.quick-links a {
+  padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text); text-decoration: none; font-size: 14px; background: #fff;
+}
+.quick-links a:hover { border-color: var(--primary); color: var(--primary); }
