@@ -9,9 +9,9 @@ $KO    = [Globalization.CultureInfo]'ko-KR'
 $Today = (Get-Date).ToString('yyyy-MM-dd')
 
 $Rates = @{
-  PensionRate = 0.0475; PensionMin = 410000; PensionMax = 6590000
-  Health = 0.03595; Care = 0.1314; Employment = 0.009
-  MinWageHourly = 10320   # 2026년 최저시급
+  PensionRate = 0.05; PensionMin = 410000; PensionMax = 6590000
+  Health = 0.03595; Care = 0.139; Employment = 0.01
+  MinWageHourly = 10700   # 2027년 최저시급
 }
 $Nontax = 200000          # 기본 가정: 월 식대 비과세 20만원
 
@@ -109,7 +109,7 @@ function New-Foot([string]$prefix) {
 @"
   <footer>
     <div class="container">
-      <p>2026년 요율 기준 참고용 계산입니다. 월 비과세 식대 20만원을 가정했으며, 실제 공제액은 회사의 원천징수 방식과 개인 공제 항목에 따라 다를 수 있습니다.</p>
+      <p>2027년 요율 기준 참고용 계산입니다. 월 비과세 식대 20만원을 가정했으며, 실제 공제액은 회사의 원천징수 방식과 개인 공제 항목에 따라 다를 수 있습니다.</p>
       <p class="footer-links"><a href="${prefix}index.html">계산기</a> · <a href="${prefix}salary-table.html">연봉 실수령액표</a> · <a href="${prefix}about.html">사이트 소개</a> · <a href="${prefix}privacy.html">개인정보처리방침</a> · <a href="${prefix}contact.html">문의하기</a></p>
     </div>
   </footer>
@@ -132,8 +132,8 @@ $all = @{}; foreach ($s in $Salaries) { $all[$s] = Get-Net $s }
 for ($i = 0; $i -lt $Salaries.Count; $i++) {
   $s = $Salaries[$i]; $r = $all[$s]; $label = Format-Man $s
   $url = "$Base/salary/$s.html"
-  $title = "연봉 ${label} 실수령액 2026 — 월 $(Format-Num $r.Net)원 | 세후 월급·공제 내역"
-  $desc = "2026년 연봉 ${label}의 월 실수령액은 약 $(Format-Num $r.Net)원(연 $(Format-Num $r.Yearly)원)입니다. 국민연금·건강보험·고용보험·소득세 공제 내역과 부양가족별 실수령액을 확인하세요."
+  $title = "연봉 ${label} 실수령액 2027 — 월 $(Format-Num $r.Net)원 | 세후 월급·공제 내역"
+  $desc = "2027년 연봉 ${label}의 월 실수령액은 약 $(Format-Num $r.Net)원(연 $(Format-Num $r.Yearly)원)입니다. 국민연금·건강보험·고용보험·소득세 공제 내역과 부양가족별 실수령액을 확인하세요."
 
   $d = 1..4 | ForEach-Object { Get-Net $s $_ }
   $up = Get-Net ($s + 100)
@@ -141,13 +141,13 @@ for ($i = 0; $i -lt $Salaries.Count; $i++) {
   $hourly = Round-Js ($r.Gross / 209)
 
   $faq = @(
-    ,@("연봉 ${label} 월급 실수령액은 얼마인가요?", "2026년 기준 부양가족 1명(본인), 월 식대 비과세 20만원일 때 월 실수령액은 약 $(Format-Num $r.Net)원입니다.")
+    ,@("연봉 ${label} 월급 실수령액은 얼마인가요?", "2027년 기준 부양가족 1명(본인), 월 식대 비과세 20만원일 때 월 실수령액은 약 $(Format-Num $r.Net)원입니다.")
     ,@("연봉 ${label}의 월 공제액은 얼마인가요?", "4대보험과 소득세·지방소득세를 합해 매월 약 $(Format-Num $r.Total)원이 공제됩니다.")
     ,@("연봉 ${label}에 부양가족이 4명이면 실수령액이 얼마인가요?", "본인 포함 부양가족 4명이면 소득세가 줄어 월 실수령액은 약 $(Format-Num $d[3].Net)원입니다.")
   )
 
   $minNote = if ($r.Gross -lt $MinMonthly) {
-    "<p class=`"note`">※ 주 40시간 근무 기준 2026년 최저임금 월 환산액(209시간 × $(Format-Num $Rates.MinWageHourly)원 = $(Format-Num $MinMonthly)원)보다 낮은 금액입니다. 단시간 근무가 아니라면 근로계약을 확인해 보세요.</p>"
+    "<p class=`"note`">※ 주 40시간 근무 기준 2027년 최저임금 월 환산액(209시간 × $(Format-Num $Rates.MinWageHourly)원 = $(Format-Num $MinMonthly)원)보다 낮은 금액입니다. 단시간 근무가 아니라면 근로계약을 확인해 보세요.</p>"
   } else { '' }
 
   $depRows = ($d | ForEach-Object -Begin { $k = 0 } -Process {
@@ -171,7 +171,7 @@ for ($i = 0; $i -lt $Salaries.Count; $i++) {
   <header>
     <div class="container">
       <a class="logo" href="../index.html">💰 연봉 계산기</a>
-      <h1>연봉 ${label} 실수령액 <span class="year-badge">2026</span></h1>
+      <h1>연봉 ${label} 실수령액 <span class="year-badge">2027</span></h1>
       <p class="subtitle">세전 연봉 ${label}을 받으면 매달 통장에 얼마가 들어올까요?</p>
     </div>
   </header>
@@ -193,10 +193,10 @@ for ($i = 0; $i -lt $Salaries.Count; $i++) {
       <div class="breakdown">
         <h3>월 공제 내역 (세전 월급 $(Format-Num $r.Gross)원)</h3>
         <ul>
-          <li><span class="item-label"><span class="color-dot" style="background:#6366F1"></span>국민연금 (4.75%)</span><span class="item-amount">$(Format-Num $r.Pension)원</span></li>
+          <li><span class="item-label"><span class="color-dot" style="background:#6366F1"></span>국민연금 (5%)</span><span class="item-amount">$(Format-Num $r.Pension)원</span></li>
           <li><span class="item-label"><span class="color-dot" style="background:#F59E0B"></span>건강보험 (3.595%)</span><span class="item-amount">$(Format-Num $r.Health)원</span></li>
           <li><span class="item-label"><span class="color-dot" style="background:#10B981"></span>장기요양보험</span><span class="item-amount">$(Format-Num $r.Care)원</span></li>
-          <li><span class="item-label"><span class="color-dot" style="background:#3B82F6"></span>고용보험 (0.9%)</span><span class="item-amount">$(Format-Num $r.Emp)원</span></li>
+          <li><span class="item-label"><span class="color-dot" style="background:#3B82F6"></span>고용보험 (1.0%)</span><span class="item-amount">$(Format-Num $r.Emp)원</span></li>
           <li><span class="item-label"><span class="color-dot" style="background:#EF4444"></span>소득세</span><span class="item-amount">$(Format-Num $r.Tax)원</span></li>
           <li><span class="item-label"><span class="color-dot" style="background:#EC4899"></span>지방소득세</span><span class="item-amount">$(Format-Num $r.Local)원</span></li>
         </ul>
@@ -207,7 +207,7 @@ for ($i = 0; $i -lt $Salaries.Count; $i++) {
 
     <div class="card info-card">
       <h2>연봉 $label, 실제로는 얼마일까?</h2>
-      <p>2026년 기준으로 연봉 ${label}을 받으면 세전 월급은 $(Format-Num $r.Gross)원이고, 4대보험과 세금으로 매달 약 $(Format-Num $r.Total)원이 빠져 <strong>월 $(Format-Num $r.Net)원</strong>을 받게 됩니다. 세전 금액 대비 실수령 비율은 <strong>$($r.Ratio)%</strong>입니다.</p>
+      <p>2027년 기준으로 연봉 ${label}을 받으면 세전 월급은 $(Format-Num $r.Gross)원이고, 4대보험과 세금으로 매달 약 $(Format-Num $r.Total)원이 빠져 <strong>월 $(Format-Num $r.Net)원</strong>을 받게 됩니다. 세전 금액 대비 실수령 비율은 <strong>$($r.Ratio)%</strong>입니다.</p>
       <p>공제액 가운데 가장 큰 항목은 국민연금($(Format-Num $r.Pension)원)$(if ($r.Tax -gt $r.Pension) { "보다 소득세($(Format-Num $r.Tax)원)" } else { '' })입니다. 이 연봉의 소득세 과세표준은 <strong>$($r.Bracket)% 구간</strong>에 속하며, 연봉이 100만원 오르면 월 실수령액은 약 $(Format-Num $raiseGain)원 늘어납니다.</p>
       <p>세전 월급을 주 40시간(월 209시간) 근무로 나누면 시급은 약 $(Format-Num $hourly)원입니다.</p>
       $minNote
@@ -231,7 +231,7 @@ for ($i = 0; $i -lt $Salaries.Count; $i++) {
           </tbody>
         </table>
       </div>
-      <p class="more-link"><a href="../salary-table.html">2026년 연봉 실수령액표 전체 보기 →</a></p>
+      <p class="more-link"><a href="../salary-table.html">2027년 연봉 실수령액표 전체 보기 →</a></p>
 
       <h3>자주 묻는 질문</h3>
       <div class="faq-list">
@@ -253,16 +253,16 @@ $rows = ($Salaries | ForEach-Object {
 }) -join "`n            "
 $r3 = $all[3000]; $r5 = $all[5000]; $r1 = $all[10000]
 $tfaq = @(
-  ,@("연봉 3,000만원 월 실수령액은 얼마인가요?", "2026년 기준 부양가족 1명, 식대 비과세 월 20만원일 때 약 $(Format-Num $r3.Net)원입니다.")
-  ,@("연봉 5,000만원 월 실수령액은 얼마인가요?", "2026년 기준 부양가족 1명, 식대 비과세 월 20만원일 때 약 $(Format-Num $r5.Net)원입니다.")
-  ,@("연봉 1억원 월 실수령액은 얼마인가요?", "2026년 기준 부양가족 1명, 식대 비과세 월 20만원일 때 약 $(Format-Num $r1.Net)원입니다.")
+  ,@("연봉 3,000만원 월 실수령액은 얼마인가요?", "2027년 기준 부양가족 1명, 식대 비과세 월 20만원일 때 약 $(Format-Num $r3.Net)원입니다.")
+  ,@("연봉 5,000만원 월 실수령액은 얼마인가요?", "2027년 기준 부양가족 1명, 식대 비과세 월 20만원일 때 약 $(Format-Num $r5.Net)원입니다.")
+  ,@("연봉 1억원 월 실수령액은 얼마인가요?", "2027년 기준 부양가족 1명, 식대 비과세 월 20만원일 때 약 $(Format-Num $r1.Net)원입니다.")
 )
-$table = (New-Head '2026 연봉 실수령액표 — 연봉 2천만원부터 1억5천만원까지 세후 월급 한눈에' "2026년 연봉 실수령액표. 연봉 2,000만원부터 1억 5,000만원까지 4대보험과 소득세를 뺀 월 실수령액을 한 표로 정리했습니다. 연봉 3천 월 $(Format-Num $r3.Net)원, 5천 월 $(Format-Num $r5.Net)원." "$Base/salary-table.html" '' (New-Faq $tfaq)) + @"
+$table = (New-Head '2027 연봉 실수령액표 — 연봉 2천만원부터 1억5천만원까지 세후 월급 한눈에' "2027년 연봉 실수령액표. 연봉 2,000만원부터 1억 5,000만원까지 4대보험과 소득세를 뺀 월 실수령액을 한 표로 정리했습니다. 연봉 3천 월 $(Format-Num $r3.Net)원, 5천 월 $(Format-Num $r5.Net)원." "$Base/salary-table.html" '' (New-Faq $tfaq)) + @"
 <body>
   <header>
     <div class="container">
       <a class="logo" href="index.html">💰 연봉 계산기</a>
-      <h1>2026 연봉 실수령액표 <span class="year-badge">2026</span></h1>
+      <h1>2027 연봉 실수령액표 <span class="year-badge">2027</span></h1>
       <p class="subtitle">연봉 2천만원부터 1억 5천만원까지, 세후 월급을 한 표로 확인하세요</p>
     </div>
   </header>
@@ -270,7 +270,7 @@ $table = (New-Head '2026 연봉 실수령액표 — 연봉 2천만원부터 1억
   <main class="container">
     <div class="card info-card">
       <h2>표 보는 법</h2>
-      <p>2026년 4대보험 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%)과 소득세를 반영했습니다. 부양가족 1명(본인), 월 식대 비과세 20만원 기준이며, 연봉을 누르면 공제 내역과 부양가족별 실수령액을 자세히 볼 수 있습니다.</p>
+      <p>2027년 4대보험 요율(국민연금 5%, 건강보험 3.595%, 장기요양 건강보험료의 13.90%, 고용보험 1.0%)과 소득세를 반영했습니다. 부양가족 1명(본인), 월 식대 비과세 20만원 기준이며, 연봉을 누르면 공제 내역과 부양가족별 실수령액을 자세히 볼 수 있습니다.</p>
       <a class="cta-btn" href="index.html">내 조건으로 직접 계산하기</a>
       <div class="table-wrap">
         <table class="info-table salary-table">

@@ -124,16 +124,16 @@ function calculate() {
 
   // 국민연금: 기준소득월액 하한 410,000 / 상한 6,590,000 (2026.7~2027.6)
   const pensionBase = Math.min(Math.max(monthlyTaxable, 410_000), 6_590_000);
-  const pension = Math.round(pensionBase * 0.0475);
+  const pension = Math.round(pensionBase * 0.05);
 
-  // 건강보험
+  // 건강보험 3.595% (2027년 동결)
   const health = Math.round(monthlyTaxable * 0.03595);
 
-  // 장기요양보험
-  const care = Math.round(health * 0.1314);
+  // 장기요양보험: 소득 대비 0.9994% = 건강보험료의 13.90% (2027)
+  const care = Math.round(health * 0.139);
 
-  // 고용보험
-  const employment = Math.round(monthlyTaxable * 0.009);
+  // 고용보험 1.0% (2027년 인상)
+  const employment = Math.round(monthlyTaxable * 0.01);
 
   // 소득세 / 지방소득세
   const annualIncomeTax = calcIncomeTax(salary, nontax, dependents);
